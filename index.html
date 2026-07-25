@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idea for ya — Ideas, kept close.</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.context-menu button.danger{color:#f07a70}.context-menu button.danger span{color:#f07a70}.danger-button{height:42px;padding:0 17px;background:#d95d52;color:white;border:0;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}.danger-button:hover{background:#e2695e}.element-inspector{position:absolute;z-index:12;top:18px;left:50%;transform:translateX(-50%);height:44px;padding:5px;display:flex;align-items:center;background:#242520;border:1px solid #3b3d36;border-radius:9px;box-shadow:0 10px 30px #0007}.text-controls,.line-controls{display:flex;align-items:center;gap:5px}.element-inspector button{height:32px;min-width:32px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:#b1b3aa;font-size:12px;cursor:pointer}.element-inspector button:hover,.element-inspector button.active{background:#393b34;color:var(--accent)}.element-inspector label{height:32px;display:flex;align-items:center;gap:7px;padding:0 8px;color:#777970;font-size:9px;text-transform:uppercase;letter-spacing:.08em;border-right:1px solid #3b3d36}.element-inspector input[type=range]{width:100px;accent-color:var(--accent)}.element-inspector input[type=number]{width:48px;background:#181916;color:#ddd;border:1px solid #41433c;border-radius:5px;padding:4px}.canvas-item{--angle:0deg;--item-scale:1;transform:rotate(var(--angle)) scale(var(--item-scale))}.canvas-item.arrow{height:2px;min-height:2px;width:150px;background:#777970;font-size:0}.canvas-item.arrow:after{content:"";position:absolute;right:-1px;top:50%;width:10px;height:10px;border-top:2px solid #777970;border-right:2px solid #777970;transform:translateY(-50%) rotate(45deg)}</style>
+  <style>.folder-back{border:0;background:none;color:#94968e;font-size:20px;padding:0 10px 0 0;cursor:pointer;vertical-align:-1px}.canvas-item.linear{overflow:visible}.endpoint{display:none;position:absolute;z-index:5;top:50%;width:13px;height:13px;border:2px solid #151614;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);cursor:crosshair;touch-action:none}.endpoint.start{left:0}.endpoint.end{left:100%}.canvas-item.selected>.endpoint{display:block}.canvas-item.linear.selected{outline:none}.canvas-item.arrow>.endpoint{font-size:initial}.folder-open-note{color:#74766e;font-size:11px;margin-top:-25px;margin-bottom:28px}.format-divider{width:1px;height:22px;background:#44463f;margin:0 4px}.element-inspector button.text-color{position:relative;min-width:27px;width:27px;padding:0}.text-color:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--text-swatch)}.text-color:hover:after{outline:2px solid #eee;outline-offset:2px}.drag-instruction{color:#676961;font-size:8px;line-height:1.35;text-align:center;text-transform:uppercase;letter-spacing:.1em;margin:-5px 0 4px}.board-tools button[draggable=true]{cursor:grab;transition:background .15s,transform .15s,color .15s}.board-tools button[draggable=true]:active,.board-tools button.is-dragging{cursor:grabbing;background:#30312c;color:var(--accent);transform:scale(.94)}body.dragging-tool,body.dragging-tool *{cursor:grabbing!important}.canvas-drop-hint{position:absolute;z-index:11;inset:18px;border:1px dashed #8b9745;border-radius:12px;background:#dfff4010;color:#cfe64c;display:flex;align-items:center;justify-content:center;gap:9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:scale(.99);pointer-events:none;transition:opacity .15s,transform .15s}.canvas-drop-hint span{font-size:18px}.canvas.accepting-drop .canvas-drop-hint{opacity:1;transform:scale(1)}</style>
+  <style>.canvas-world{position:absolute;inset:0;transform:translate(0,0);transform-origin:0 0}.canvas-item.photo{width:280px;height:190px;min-width:80px;min-height:55px;padding:0;background:#22231f;border:1px solid #45473f;border-radius:7px;overflow:visible}.canvas-item.photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:6px;pointer-events:none}.canvas-item.photo.load-failed img{visibility:hidden}.canvas-item.photo.load-failed:before{content:"Image unavailable\A Copy the image address, not the webpage address";white-space:pre;position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#8c8e86;font-size:10px;line-height:1.7;padding:20px}.photo-resize{display:none;position:absolute;z-index:6;right:-7px;bottom:-7px;width:15px;height:15px;border:2px solid #151614;border-radius:50%;background:var(--accent);cursor:nwse-resize;touch-action:none}.canvas-item.photo.selected .photo-resize{display:block}.pan-hint{position:absolute;z-index:10;left:20px;bottom:20px;padding:9px 12px;background:#20211e;border:1px solid #353630;border-radius:7px;color:#777970;font-size:9px;letter-spacing:.06em}.canvas.panning .pan-hint{color:var(--accent);border-color:#69732f}.board-tools #addPhoto{cursor:pointer}.board-tools #addPhoto:hover{background:#242520;color:var(--accent)}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <button class="brand" aria-label="idea for ya home">i<span>f</span>y</button>
+      <nav>
+        <button class="rail-btn active" data-view="home" aria-label="All ideas">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h16M4 18.5h16"/></svg>
+        </button>
+        <button class="rail-btn" id="quickAdd" aria-label="Create idea">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </nav>
+      <button class="avatar" aria-label="Account">YK</button>
+    </aside>
+
+    <main id="libraryView" class="view library-view">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="libraryBreadcrumb">idea for ya / Personal</p>
+          <h1><button class="folder-back hidden" id="folderBack" aria-label="Back to all ideas">←</button><span id="libraryTitle">All ideas</span></h1>
+        </div>
+        <div class="top-actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search ideas" aria-label="Search ideas">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="primary" id="newIdeaBtn"><span>＋</span> New idea</button>
+        </div>
+      </header>
+
+      <section class="intro" id="libraryIntro">
+        <p id="todayLabel"></p>
+        <h2>What’s worth<br>remembering?</h2>
+        <button class="text-action" id="startWriting">Start writing <span>↗</span></button>
+      </section>
+
+      <section class="content-section" id="foldersSection">
+        <div class="section-head">
+          <h3>Folders <span id="folderCount">2</span></h3>
+          <button class="icon-btn" id="newFolderBtn" aria-label="New folder">＋</button>
+        </div>
+        <div class="folder-grid" id="folderGrid"></div>
+      </section>
+
+      <section class="content-section ideas-section">
+        <div class="section-head">
+          <h3><span id="ideasHeading">Loose ideas</span> <span id="ideaCount">4</span></h3>
+          <div class="view-options">
+            <button class="icon-btn selected" aria-label="Grid view">▦</button>
+            <button class="icon-btn" aria-label="List view">☷</button>
+          </div>
+        </div>
+        <div class="idea-grid" id="ideaGrid"></div>
+      </section>
+      <p class="hint">Right-click anywhere to create something new.</p>
+    </main>
+
+    <main id="boardView" class="view board-view hidden">
+      <header class="board-header">
+        <button class="back-btn" id="backBtn">←</button>
+        <div class="board-title">
+          <span id="boardDot"></span>
+          <input id="boardTitle" value="Untitled idea" aria-label="Idea title">
+        </div>
+        <div class="board-actions">
+          <span class="save-state">Saved</span>
+          <button class="more-btn">•••</button>
+          <button class="primary" id="addNoteBtn">＋ Add note</button>
+        </div>
+      </header>
+      <div class="board-stage" id="boardStage">
+        <div class="board-tools">
+          <p>Elements</p>
+          <span class="drag-instruction">Drag to<br>canvas ↓</span>
+          <button draggable="true" data-tool="note"><span class="tool-icon note-icon">T</span><small>Text</small></button>
+          <button draggable="true" data-tool="box"><span class="tool-icon box-icon"></span><small>Box</small></button>
+          <button draggable="true" data-tool="circle"><span class="tool-icon circle-icon"></span><small>Circle</small></button>
+          <button draggable="true" data-tool="arrow"><span class="tool-icon arrow-icon">↗</span><small>Arrow</small></button>
+          <button draggable="true" data-tool="line"><span class="tool-icon line-icon"></span><small>Line</small></button>
+          <button id="addPhoto"><span class="tool-icon">▧</span><small>Photo URL</small></button>
+          <div class="tool-rule"></div>
+          <button id="deleteSelected"><span class="tool-icon">⌫</span><small>Delete</small></button>
+          <button id="clearCanvas"><span class="tool-icon">⊘</span><small>Clear all</small></button>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="canvas-drop-hint" id="canvasDropHint"><span>＋</span> Drop element anywhere</div>
+          <div class="canvas-world" id="canvasWorld">
+            <div class="canvas-guide">
+              <span>THE BEGINNING</span>
+              <h2>Put the thought down.<br>Arrange it later.</h2>
+              <p>Double-click anywhere to add a note, or drag an element from the left.</p>
+            </div>
+          </div>
+          <div class="element-inspector hidden" id="elementInspector">
+            <div class="text-controls hidden" id="textControls">
+              <button id="boldBtn" title="Bold"><b>B</b></button>
+              <button id="underlineBtn" title="Underline"><u>U</u></button>
+              <span class="format-divider"></span>
+              <button class="text-color" data-text-color="#f29a92" title="Light red" style="--text-swatch:#f29a92"></button>
+              <button class="text-color" data-text-color="#f3dc85" title="Light yellow" style="--text-swatch:#f3dc85"></button>
+              <button class="text-color" data-text-color="#9ed39a" title="Light green" style="--text-swatch:#9ed39a"></button>
+              <button class="text-color" data-text-color="#92c5ea" title="Light blue" style="--text-swatch:#92c5ea"></button>
+            </div>
+          </div>
+          <div class="pan-hint">← ↑ ↓ → &nbsp; Explore canvas</div>
+          <div class="zoom-controls"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">＋</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="context-menu hidden" id="contextMenu">
+    <button data-action="idea" class="create-action"><span>＋</span>Create idea <kbd>N</kbd></button>
+    <button data-action="folder" class="create-action"><span>□</span>Create folder <kbd>F</kbd></button>
+    <button data-action="rename" class="item-action hidden"><span>✎</span>Rename</button>
+    <button data-action="delete" class="item-action danger hidden"><span>⌫</span>Delete</button>
+  </div>
+
+  <dialog id="ideaDialog" class="modal">
+    <form method="dialog" id="ideaForm">
+      <div class="modal-top"><span>NEW IDEA</span><button value="cancel" aria-label="Close">×</button></div>
+      <h2>Capture a thought.</h2>
+      <p>Name it now. You can work out the rest later.</p>
+      <label>IDEA NAME<input id="ideaName" required maxlength="60" placeholder="The one about..."></label>
+      <fieldset>
+        <legend>WHAT KIND OF IDEA?</legend>
+        <div class="color-picker" id="colorPicker"></div>
+        <div class="type-name-row"><span id="selectedColorDot"></span><input id="typeName" maxlength="24" value="Story" aria-label="Type name"><small>You can rename the type</small></div>
+      </fieldset>
+      <div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button type="submit" value="default" class="primary">Create idea <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="folderDialog" class="modal small-modal">
+    <form method="dialog" id="folderForm">
+      <div class="modal-top"><span>NEW FOLDER</span><button value="cancel" aria-label="Close">×</button></div>
+      <h2>Make some space.</h2>
+      <label>FOLDER NAME<input id="folderName" required maxlength="40" placeholder="Unfinished stories"></label>
+      <div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button type="submit" value="default" class="primary">Create folder</button></div>
+    </form>
+  </dialog>
+  <dialog id="photoDialog" class="modal small-modal">
+    <form method="dialog" id="photoForm">
+      <div class="modal-top"><span>ADD PHOTO</span><button value="cancel" aria-label="Close">×</button></div>
+      <h2>Bring in an image.</h2>
+      <p>Paste a direct link to an image on the internet.</p>
+      <label>IMAGE LINK<input id="photoUrl" required type="url" placeholder="https://example.com/image.jpg"></label>
+      <div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button type="submit" value="default" class="primary">Add to canvas</button></div>
+    </form>
+  </dialog>
+  <dialog id="renameDialog" class="modal small-modal">
+    <form method="dialog" id="renameForm">
+      <div class="modal-top"><span id="renameEyebrow">RENAME</span><button value="cancel" aria-label="Close">×</button></div>
+      <h2>Give it a new name.</h2>
+      <label>NAME<input id="renameInput" required maxlength="60"></label>
+      <div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button type="submit" value="default" class="primary">Save name</button></div>
+    </form>
+  </dialog>
+  <dialog id="deleteDialog" class="modal small-modal">
+    <form method="dialog" id="deleteForm">
+      <div class="modal-top"><span>DELETE</span><button value="cancel" aria-label="Close">×</button></div>
+      <h2>Let this one go?</h2>
+      <p id="deleteMessage">This cannot be undone.</p>
+      <div class="modal-actions"><button value="cancel" class="secondary">Keep it</button><button type="submit" value="default" class="danger-button">Delete</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
